@@ -1,0 +1,79 @@
+;seznamator: (fun X Y) list(X) list(Y) -> list 
+(define (seznamator kombi L1 L2)
+  (cond [(empty? L1) L2]
+        [(empty? L2) L1]
+        [true (cons (kombi (car L1) (car L2))
+                    (seznamator kombi (cdr L1) (cdr L2)))]))
+;soucet: list(number) list(number) -> list(number)
+(define (soucet L1 L2) (seznamator + L1 L2))
+(define (mensi L1 L2) (seznamator min L1 L2))
+
+;hledej: (fun X Y) Y (fun X) list(X) -> list
+(define (hledej shoda? hodnota vysledek L)
+  (cond
+    [(empty? L) false]
+    [(shoda? (car L) hodnota) (vysledek (car L))]
+    [true (hledej shoda? hodnota vysledek (cdr L))]
+    ))
+
+(define-struct kontakt (jmeno telefon))
+(define tel-sez (list (make-kontakt "Dan" 1)
+                    (make-kontakt "Tom" 2)
+                    (make-kontakt "Jakub" 3)
+                    (make-kontakt "Honza" 4)))
+
+
+;hledej-cislo: string list -> number
+(define (hledej-cislo jmeno L)
+  (local (
+    (define (comp_name arg1 arg2)
+      (equal? (kontakt-jmeno arg1) arg2))
+    )
+  
+  (hledej comp_name jmeno kontakt-telefon L)))
+
+;hledej-jmeno: number list -> string
+(define (hledej-jmeno cislo L)
+  (local (
+    (define (comp_number arg1 arg2)
+      (equal? (kontakt-telefon arg1) arg2))
+    )
+  (hledej comp_number cislo kontakt-jmeno L)))
+
+
+(define-struct  uzelBVS  (klic  levy  pravy))
+(define testovaci
+    (make-uzelBVS 20
+        (make-uzelBVS 15
+            (make-uzelBVS 8
+                '()
+                (make-uzelBVS 12
+                    '() '()))
+            (make-uzelBVS 17 '() '()))
+        (make-uzelBVS 52
+            (make-uzelBVS 39
+                (make-uzelBVS 24 '() '())
+                '())
+            (make-uzelBVS 60 '() '()))))
+
+
+;vyberBVS: (fun uzelBVS) uzelBVS -> (list uzelBVS-klic)
+(define (vyberBVS podminka? strom)
+  (cond
+    [(empty? strom) '()]
+    [(podminka? (uzelBVS-klic strom)) (append (vyberBVS podminka? (uzelBVS-levy strom))
+                                              (list(uzelBVS-klic strom))
+                                              (vyberBVS podminka? (uzelBVS-pravy strom)))]
+    [true (append (vyberBVS podminka? (uzelBVS-levy strom))
+                  (vyberBVS podminka? (uzelBVS-pravy strom)))]
+    ))
+
+(define (hledejBVS? left_rule hodnota right_rule strom)
+  (cond
+    [(empty? strom) false]
+    [(left_rule hodnota (uzelBVS-klic strom))
+     (hledejBVS? left_rule hodnota right_rule (uzelBVS-levy strom))]
+    [(right_rule hodnota (uzelBVS-klic strom))
+     (hledejBVS? left_rule hodnota right_rule (uzelBVS-pravy strom))]
+    [true true]
+    ))

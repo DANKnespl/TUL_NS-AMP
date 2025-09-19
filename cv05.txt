@@ -1,0 +1,92 @@
+(define (pow x y) (expt x y))
+
+;druhy: list -> any
+;returns value at the second index of list
+(define (druhy L) (car (cdr L)))
+
+;posledni: list -> any
+;returns value at the last index of list
+(define (posledni L) (car (reverse L)))
+
+;bezkonce: list -> list
+;returns list without value at the last index
+(define (bezkonce L) (reverse (cdr (reverse L))))
+
+;bezdruheho: list -> list
+;returns list without value at the second index
+(define (bezdruheho L) (cons (car L)
+                             (cdr (cdr L))))
+
+;prohod: list -> list
+;returns reversed pair (1 2) -> (2 1)
+(define (prohod L) (list (car(cdr L))
+                         (car L)))
+
+;prohod2: list -> list
+;returns reversed pair (1 2) -> (2 1)
+(define (prohod2 L) (cons (car(cdr L))
+                          (list(car L))))
+
+;prohod3: list -> list
+;returns reversed pair (1 2) -> (2 1)
+(define (prohod3 L) (append (cdr L)
+                            (list(car L))))
+
+
+;rev: list -> list
+;returns reversed list
+(define (rev L) (cond
+                  [(empty? L) '()]
+                  [true (append (rev (cdr L)) (list (car L)))]
+                  ))
+(rev '(1 2 13 5 14))
+
+;mod23?: number -> bool
+;number%2 = number%3 = 0
+(define (mod23? N) (and (= 0 (modulo N 2))
+                        (= 0 (modulo N 3))))
+
+;omezit: number number number -> number
+(define (omezit min x max) (cond
+                             [(< x min) min]
+                             [(> x max) max]
+                             [true x]
+                             ))
+;suda? list -> bool
+;checks if all values in list are even
+(define (suda? L) (cond
+                    [(empty? L) true]
+                    [true (and (even? (car L))
+                               (suda? (cdr L)))]
+                    ))
+
+;suda2? list -> bool
+;checks if all values in list are even
+(define (suda2? L) (cond
+                    [(empty? L) true]
+                    [(odd? (car L)) false]
+                    [true (suda2? (cdr L))]
+                    ))
+
+;secti: list -> number
+;sum values in list
+(define (secti L) (cond
+                    [(empty? L) 0]
+                    [true (+ (car L)
+                             (secti (cdr L)))]
+                    ))
+
+;rozdel: list -> list
+;divide input list into two list of equal lengths
+(define (rozdel L) (rozdel_0 (reverse L) '() '()))
+
+;rozdel_0: list list list -> list
+;divide input list into two list of equal lengths
+(define (rozdel_0 L L1 L2) (cond
+                             [(empty? L) (list L1 L2)]
+                             [(empty? (cdr L)) (list (cons (car L) L1) L2)]
+                             [true (rozdel_0 (cdr (cdr L))
+                                             (cons (car L) L1)
+                                             (cons (car (cdr L)) L2))
+                                   ]
+                             ))

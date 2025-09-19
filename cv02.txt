@@ -1,0 +1,28 @@
+%U1 - objem a povrch kvádru
+objemkvadru(A,B,C,Objem):- Objem is A*B*C.
+povrchkvadru(A,B,C,Povrch):- Povrch is 2*(A*B + A*C + B*C).
+
+%U2 - NSD(A,B)
+nsd(A,A,A).
+nsd(A,B,Delitel) :- A<B, TMP is B-A, nsd(A,TMP,Delitel).
+nsd(A,B,Delitel) :- A>B, TMP is A-B, nsd(TMP,B,Delitel).
+
+%U3 - hodnota na druhém indexu pole
+druhy(X,[_,X|_]).
+
+%U3 - delka pole
+delka([],0).
+delka(L,N):- \+(\+([_|_]=L)) , [_|T]=L , delka(T,N_new),N is N_new+1.
+
+
+%U4 - usekni prvních N prvků pole
+odrizni(1,L1,L2):- [_|L2]=L1.
+odrizni(N,L1,L2):- N>1, N_new is N-1,[_|T]=L1 ,odrizni(N_new,T,L2).
+
+
+%U5 - hodnota na N-tém prvku
+nty(N,L,X):- N=1, [X|_]=L.
+nty(N,L,X):- N>1, N_new is N-1,[_|L_new]=L, nty(N_new,L_new,X).
+
+nty2(X,N,L):- N=1, [X|_]=L.
+nty2(X,N,L):- N>1, N_new is N-1,[_|L_new]=L, nty2(X,N_new,L_new).

@@ -1,0 +1,30 @@
+%U1 - soucet_plus(+L,-N) -> N = suma kladných prvků L
+soucet_plus([],0).
+%if H>0 -> přičti else nepřičítej
+soucet_plus([H|T],N):- H>0, soucet_plus(T,M), N is M+H.
+soucet_plus([H|T],N):- H=<0, soucet_plus(T,N).
+%soucet_plus([H|T],N):- H=<0, soucet_plus(T,M), N is M. %bez N is M to tvrá dlouho idk
+
+%U2 - rozdel(+L,-Cast1,-Cast2). -> rozdělení seznamu L na Cast1 a Cast2, jejichž length() se liší max o jedna
+rozdel([],[],[]).
+rozdel([H],[H],[]).
+rozdel([H1,H2|T],[H1|Cast1_Sub],[H2|Cast2_Sub]):-rozdel(T,Cast1_Sub,Cast2_Sub). 
+
+
+%U3.1 - odstran(+co,+kde,-výsledek). -> determinovaná funkce del(X,Y,Z)
+odstran(_,[],[]).
+odstran(X,[X|T], T).
+odstran(X,[H|T], [H|OUT]):- X=\=H, odstran(X,T,OUT). 
+
+
+%U3.2 odstranvse(+co,+kde,-výsledek). -> determinovaná funkce pro mazání všech výskytů prvku
+odstranvse(_,[],[]).
+odstranvse(X,[X|T], OUT):- odstranvse(X,T,OUT).
+odstranvse(X,[H|T], [H|OUT]):- X=\=H, odstranvse(X,T,OUT).
+
+%U4 unikatni(+L). -> determinovaná funkce pro zjištění, zda jsou v seznamu pouze unikátní hodnoty.
+unikatni([]).
+unikatni([H|T]):- unikatni_check(H,T),unikatni(T).
+
+unikatni_check(_,[]).
+unikatni_check(N,[H|T]):- N=\=H, unikatni_check(N,T).

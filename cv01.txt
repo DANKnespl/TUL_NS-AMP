@@ -1,0 +1,28 @@
+rodic(vera,alfons).
+rodic(vera,ema).
+rodic(emil,alfons).
+rodic(emil,ema).
+rodic(ivana,jiri).
+rodic(ivana,jitka).
+rodic(cyril,emil).
+rodic(cyril,ivana).
+rodic(lenka,bohumil).
+rodic(zuzana,cyril).
+rodic(zuzana,lenka).
+rodic(otakar,cyril).
+rodic(otakar,lenka).
+
+pohlavi(alfons,muz).
+pohlavi(jiri,muz).
+pohlavi(emil,muz).
+pohlavi(bohumil,muz).
+pohlavi(cyril,muz).
+pohlavi(otakar,muz).
+
+pohlavi(X,zena) :- \+(pohlavi(X,muz)).
+
+vnouce(X,Z):- rodic(Y,X),rodic(Z,Y).
+pravnouce(X,Z):- rodic(Y,X),vnouce(Y,Z).
+sourozenec(X,Y):- rodic(Z,X),rodic(Z,Y), X\=Y.
+bratr(X,Y):- sourozenec(X,Y), pohlavi(X,muz).
+teta(X,Y):- rodic(Z,Y),sourozenec(Z,X),pohlavi(X,zena).

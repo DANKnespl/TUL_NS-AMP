@@ -1,0 +1,100 @@
+
+;zip: list list -> list
+;returns list L = (L1_0 L2_0 L1_1 L2_1 ...)
+(define (zip L1 L2)
+  (cond
+    [(empty? L1) L2]
+    [(empty? L2) L1]
+    [true (append (list(car L1) (car L2)) (zip (cdr L1) (cdr L2)))]
+    )
+  )
+
+;sectivetsi: list list -> l.ist
+;returns list of length L1
+;where value is the sum of value greater than value in L1 at coresponding index
+(define (sectivetsi L1 L2)
+  (cond
+    [(empty? L1) '()]
+    [true (cons (gt_sum (car L1) L2)
+          (sectivetsi (cdr L1) L2))]
+    )
+  )
+
+;gt_sum: number list -> number
+;return sum of values from list greater than value
+(define (gt_sum value list)
+  (cond
+    [(empty? list) 0]
+    [(>= value (car list)) (gt_sum value (cdr list))]
+    [true (+ (car list)
+             (gt_sum value (cdr list))
+             )]
+    )
+  )
+
+
+(define-struct  uzelBVS  (klic  levy  pravy))
+(define testovaci
+    (make-uzelBVS 20
+        (make-uzelBVS 15
+            (make-uzelBVS 8
+                '()
+                (make-uzelBVS 12
+                    '() '()))
+            (make-uzelBVS 17 '() '()))
+        (make-uzelBVS 52
+            (make-uzelBVS 39
+                (make-uzelBVS 24 '() '())
+                '())
+            (make-uzelBVS 60 '() '()))))
+
+;hloubka: uzelBVS -> number
+;returns greatest depth of binary tree
+(define (hloubka node)
+  (cond
+    [(empty? node) 0]
+    [true (+ 1 (max (hloubka (uzelBVS-levy node))
+                    (hloubka (uzelBVS-pravy node)
+                             )))]
+    )
+  )
+
+;linearizuj: uzelBVS -> list
+;list of node-keys ascending
+(define (linearizuj strom)
+  (cond
+    [(empty? strom) '()]
+    [true (append (linearizuj (uzelBVS-levy strom))
+                  (list (uzelBVS-klic strom))
+                  (linearizuj (uzelBVS-pravy strom)))]
+    )
+   )
+
+;vyvazeni: uzelBVS -> number
+;returns greatest difference between L&R nodes of a tree given by root node
+(define (vyvazeni strom)
+  (cond
+    [(empty? strom) 0]
+    [true (max(abs(- (hloubka (uzelBVS-levy strom))
+                     (hloubka (uzelBVS-pravy strom))
+                 ))
+              (vyvazeni (uzelBVS-levy strom))
+              (vyvazeni (uzelBVS-pravy strom))
+              )]
+    ))
+
+(define (gt_list list)
+  (cond
+    [(empty? list) true]
+    [(empty? (cdr list)) true]
+    [true (and(< (car list) (car(cdr list)))
+              (gt_list (cdr list)))]
+    )
+  )
+
+
+(define (jeBVS? strom)
+  (cond
+    [(empty? strom) true]
+    [true (gt_list (linearizuj strom))]
+    ))

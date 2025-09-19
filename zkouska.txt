@@ -1,0 +1,78 @@
+
+(define (f a b c)
+  (/ (sqrt (+
+            (* a a)
+            (* b b)
+            ))
+     (sqrt (+
+            (* b b)
+            (* c c)
+            ))
+     ))
+(f 9 3 1)
+
+(define (odKonce N L)
+  (length (odKonce2 N L 1))
+  )
+(define (odKonce2 N L ctr)
+  (cond
+    [(empty? L) '()]
+    [(= N (car L)) (length L)]
+    [true (odKonce2 N (cdr L) (+ ctr 1))]
+        ))
+
+(odKonce 3 '(5 8 3 9 2 3 1))
+
+(define-struct obchod (nazev cenik))
+(define-struct zbozi (nazev cena))
+
+
+(define test (list
+   (make-obchod "Billa" (list
+                        (make-zbozi "Mouka Hladká" 12)
+                        (make-zbozi "Mattoni" 15)
+                        (make-zbozi "Chléb Horal" 27)))
+   (make-obchod "Lidl" (list
+                        (make-zbozi "Rohlik" 3)
+                        (make-zbozi "Mouka Hladká" 10)))
+                        
+   (make-obchod "Tesco" (list
+                        (make-zbozi "Mattoni" 15)
+                        (make-zbozi "Chléb Horal" 25)))
+   ))
+
+
+(define (prumernaCena Nazev Obchody)
+  (/ (sum_list (prumernaCena_list Nazev Obchody))
+     (max 1 (count_non_zeros (prumernaCena_list Nazev Obchody) 0))
+  ))
+
+(define (sum_list L)
+  (cond
+    [(empty? L) 0]
+    [true (+ (car L) (sum_list (cdr L)))]
+  ))
+
+(define (count_non_zeros L cnt)
+  (cond
+  [(empty? L) cnt]
+  [(= (car L) 0) (count_non_zeros (cdr L) cnt)]
+  [true (count_non_zeros (cdr L) (+ 1 cnt))]
+  ))
+
+(define (prumernaCena_list Nazev Obchody)
+  (cond
+    [(empty? Obchody) '()]
+    [(empty? (cdr Obchody)) (append '() (list (v_obchode Nazev (obchod-cenik (car Obchody)))))]
+    [true (append '() (list (v_obchode Nazev (obchod-cenik (car Obchody)))) (list (prumernaCena Nazev (cdr Obchody))))])
+  )
+
+(define (v_obchode produkt cenik)
+  (cond
+    [(empty? cenik) 0]
+    [(string=? produkt (zbozi-nazev (car cenik))) (zbozi-cena (car cenik))]
+    [true (v_obchode produkt (cdr cenik))]
+    )
+  )
+
+(prumernaCena "Mouka Hladká" test)

@@ -1,0 +1,57 @@
+(define-struct zbozi (nazev cena kusu))
+(define sklad (list (make-zbozi "Mleko" 25 10)
+                    (make-zbozi "Alkohol" 15 25)
+                    (make-zbozi "Rohlik" 2.5 100)
+                    (make-zbozi "Dobra voda" 20 10)))
+
+
+;najdi-cenu: string list-> number
+;finds price for give item in given list of zbozi
+(define (najdi-cenu item warehouse) (cond
+                                      [(equal? (zbozi-nazev (car warehouse)) item)
+                                        (zbozi-cena (car warehouse))]
+                                      [(empty? (cdr warehouse)) 0]
+                                      [ true (najdi-cenu item (cdr warehouse))]
+                                      ))
+
+
+;celkova-hodnota: list -> number
+;calculates the price of all items in warehouse
+(define (celkova-hodnota warehouse) (cond
+                                  [(empty? warehouse) 0]
+                                  [ true (+
+                                         (celkova-hodnota (cdr warehouse))
+                                         (*
+                                          (zbozi-cena (car warehouse))
+                                          (zbozi-kusu (car warehouse))))]
+                                  ))
+;cena-objednavky: list list -> number
+(define (cena-objednavky objednavka warehouse) (cena-objednavky-sub objednavka warehouse 0))
+
+(define (cena-objednavky-sub objednavka warehouse total) (cond
+                                                            [(empty? objednavka) total]
+                                                            [ true (cena-objednavky-sub (cdr objednavka) warehouse
+                                                             (+ total
+                                                              (*
+                                                               (najdi-cenu (car(car objednavka)) warehouse)
+                                                               (car (cdr (car objednavka)))
+                                                             )))]))
+
+;vydej: list string number -> list
+;returns list of zbozi where item has count less kusu
+(define (vydej warehouse item count) (vydej-sub warehouse item count '()))
+  
+(define (vydej-sub warehouse item count new_warehouse) (cond
+                                                         [(empty? warehouse) new_warehouse]
+                                                         [(equal? (zbozi-nazev (car warehouse)) item)
+                                                          (append new_warehouse
+                                                                  (list
+                                                                   (make-zbozi item (zbozi-cena (car warehouse))
+                                                                   (- (zbozi-kusu(car warehouse)) count))
+                                                                   )
+                                                                  (cdr warehouse))
+                                                          ]
+                                                         [true
+                                                          (vydej-sub (cdr warehouse) item count (append new_warehouse (list(car warehouse)))
+                                                          )]
+                                                         ))

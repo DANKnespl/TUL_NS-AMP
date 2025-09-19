@@ -1,0 +1,42 @@
+;;pow: number number -> number
+;calculates x^y
+(define (pow x y) (expt x y))
+
+
+; U1
+;;prepona: number number -> number
+;počítá délku přepony pravoúhlého trojúhelníku
+;s odvěsnamy a, b
+(define (prepona a b) (sqrt (+ (pow a 2) (pow b 2))))
+
+;;pravouhly?: number number number -> bool
+; zjišťujě, zda je trojuhelník se stranami a,b,c pravoúhlý
+(define (pravouhly? a b c) (or (= c (prepona a b))
+                               (= a (prepona b c))
+                               (= b (prepona a c)))) 
+
+
+;;C->F: number -> number
+;přepočet stupňů Celsia na stupně Fahrnheita
+(define (C->F Celsius) (+ 32 (* Celsius 9/5)))
+
+;;F->C: number -> number
+;přepočet stupňů Fahrenheita na stupně Celsia
+(define (F->C Fahrenheit) (* (- Fahrenheit 32) 5/9))
+
+
+;;ab3a: number number -> number
+;(a+b)^3
+(define (ab3a a b) (pow (+ a b) 3))
+
+;;ab3b: number number -> number
+;(a+b)^3
+(define (ab3b a b) (+ (pow a 3)
+                      (pow b 3)
+                      (* 3 (pow a 2) b)
+                      (* 3 (pow b 2) a)))
+
+;;skorocele?: number -> bool
+;
+(define (skorocele? number) (or (< (- (round number) number) 0.001)
+                                (< (+ (round number) number) 0.001)))
